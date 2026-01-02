@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{TITLE}}</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --ink: #1d1a17;
+      --muted: #6b5f55;
+      --critical: #b71c1c;
+      --blocker: #d84315;
+      --high: #ff8f00;
+      --medium: #fbc02d;
+      --low: #2e7d32;
+      --ok: #2b6cb0;
+      --signal-none: #9e9e9e;
+      --signal-partial: #fbc02d;
+      --signal-full: #2e7d32;
+    }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Serif", "Georgia", serif;
+      background: radial-gradient(circle at 10% 20%, #fff 0%, var(--bg) 50%, #efe7dd 100%);
+      color: var(--ink);
+    }
+    header {
+      padding: 32px 48px;
+      border-bottom: 2px solid #e3d8cc;
+      background: #fefbf7;
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .container {
+      padding: 24px 48px 60px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #eadfd4;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(27, 24, 20, 0.08);
+    }
+    .risk {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: #eee;
+    }
+    .risk.CRITICAL { background: var(--critical); color: white; }
+    .risk.BLOCKER { background: var(--blocker); color: white; }
+    .risk.HIGH { background: var(--high); color: white; }
+    .risk.MEDIUM { background: var(--medium); }
+    .risk.LOW { background: var(--low); color: white; }
+    .risk.OK { background: var(--ok); color: white; }
+    .risk.UNKNOWN { background: #9e9e9e; color: white; }
+    .signal {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-left: 6px;
+      background: #eee;
+    }
+    .signal.NO_SIGNAL { background: var(--signal-none); color: white; }
+    .signal.PARTIAL_SIGNAL { background: var(--signal-partial); }
+    .signal.FULL_SIGNAL { background: var(--signal-full); color: white; }
+    .banner {
+      background: #fff3e0;
+      border: 1px solid #f4d7b3;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .summary-item .label {
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .summary-item .value {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .summary-item.unknown .value { color: #757575; }
+    .summary-item.critical .value { color: var(--critical); }
+    .summary-item.blocker .value { color: var(--blocker); }
+    .summary-item.high .value { color: var(--high); }
+    .summary-item.ok .value { color: var(--ok); }
+    .fanin.low { color: var(--muted); }
+    .fanin.medium { color: #c49000; }
+    .fanin.high { color: var(--critical); }
+    .explain-list { margin: 6px 0 10px; padding-left: 18px; }
+    .compact-list { margin: 6px 0 0; padding-left: 18px; }
+    .compact-list li { margin: 2px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .muted { color: var(--muted); }
+    .chart {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(120deg, #fff7ef, #f8ede1);
+      border-radius: 10px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{TITLE}}</h1>
+    <div class="subtitle">{{SUBTITLE}}</div>
+  </header>
+  <div class="container">
+    {{CONTENT}}
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Crawler configuration (safe defaults)
+mode: static
+output_dir: ./output
+repo_root: .
+
+runtime:
+  enabled: false
+  sampling_rate: 0.1
+  auto_disable_on_error: true
+  kill_switch_env: CRAWLER_RUNTIME_DISABLE
+  # See README for a working example config.
+  java:
+    coverage_command: []
+  python:
+    command: []
+    python_cmd: "python3"
+    coverage_file: ".coverage"
+
+coverage:
+  jacoco_xml: ""
+  python_xml: ""
+  sonar_json: ""
+  enable_sonar: false
+
+report:
+  title: "Test Intelligence Report"
+  include_history: true
+  baseline_path: ""
+
+ownership:
+  codeowners_paths:
+    - CODEOWNERS
+    - .github/CODEOWNERS
+  mapping:
+    # path_prefix: owner
+    "":
+      owner: "unknown@company.com"
+      slack: "#eng-alerts"
+
+scanner:
+  include_globs: []
+  exclude_globs: []
+  python:
+    use_ast: true
+    python_cmd: "python"
+  java:
+    use_parser: true
+
+services: []
